@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Node
+node_modules/
+
+# Env
+.env
+.env.local
+
+# Expo
+.expo/
+dist/
+apps/mobile/google-services.json
+*-firebase-adminsdk*.json
+
+# OS
+.DS_Store
+Thumbs.db
