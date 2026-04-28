@@ -53,6 +53,12 @@ This app provides general health guidance only and does not replace professional
 - `POST /symptoms/check`, `GET /symptoms/history`
 - `POST /notifications/register-device`
 - `POST /chat/message`, `GET /chat/history`, `DELETE /chat/history`
+- `GET /clinics`, `GET /clinics/{id}`
+- `GET /appointments`, `POST /appointments`, `PATCH /appointments/{id}/cancel`
+- `GET /medications`, `POST /medications`, `PATCH /medications/{id}`, `PATCH /medications/{id}/taken`, `PATCH /medications/{id}/skipped`, `DELETE /medications/{id}`
+- `GET /admin/dashboard`, `GET /admin/appointments`, `PATCH /admin/appointments/{id}/status`
+- `POST /admin/clinics`, `PATCH /admin/clinics/{id}`, `DELETE /admin/clinics/{id}`
+- `POST /admin/tips`, `PATCH /admin/tips/{id}`, `DELETE /admin/tips/{id}`
 
 ## Phase 4: AI health chat (Gemini, backend-only)
 
@@ -62,6 +68,44 @@ This app provides general health guidance only and does not replace professional
 - **Chat history** is stored per user in **`chat_messages`**. **`DELETE /chat/history`** clears it.
 - **Symptom checker handoff:** the client may send **`symptom_check_id`** on `POST /chat/message`; the API verifies the check belongs to the user and injects a factual summary into context (not a client-supplied diagnosis).
 - **Firebase / FCM** is unrelated to chat; it is only for push delivery as documented above.
+
+## Phase 5: Clinic Locator
+
+- Added backend clinic directory with search/filter (`search`, `city`, `type`) and seeded South African clinic/hospital/student-clinic/pharmacy examples.
+- Added mobile `ClinicLocatorScreen` with search, type chips, clinic action cards, call, directions via Google Maps lat/lng, and appointment handoff.
+- Symptom checker “Find Clinic” now routes into Clinic Locator.
+
+### Planned (Paused): Nearby Clinics
+
+Status: planned, not implemented yet.
+
+Future implementation checklist:
+
+1. Store/confirm `latitude`, `longitude`, and `active` fields in Firestore `clinics`.
+2. Install and use `expo-location` in mobile.
+3. Ask user for runtime location permission.
+4. Calculate distance with Haversine formula.
+5. Sort active clinics nearest-first.
+6. Show distance label on clinic cards (example: `2.4 km away`).
+7. Add map view in a later iteration.
+
+## Phase 6: Appointments
+
+- Added authenticated appointment request flow (not live scheduling): create/list/cancel, scoped per user.
+- Appointment records snapshot clinic name/email and default to pending lifecycle status.
+- Mobile includes booking form with clinic prefill handoff and a “My Appointments” list with cancel for pending/sent requests.
+
+## Phase 7: Medication UI
+
+- Added medication CRUD and medication log actions (`taken`/`skipped`) with per-user ownership enforcement.
+- Added simple adherence streak calculation from taken logs.
+- Mobile medication screen supports add/edit/delete, mark taken/skipped, and streak gamification badges (`💪`, `⭐`, `🏆`).
+
+## Phase 8: Admin Dashboard
+
+- Added admin-only backend routes (role-guarded) for dashboard summary, appointment status updates, and clinic/tip CRUD.
+- Regular users receive `403` on admin endpoints.
+- Mobile includes an admin dashboard screen with summary cards, appointment status updates, and basic clinic/tip management actions.
 
 ## Backend setup
 
@@ -79,6 +123,23 @@ This app provides general health guidance only and does not replace professional
 2. `npm install`
 3. Copy `.env.example` to `.env`
 4. Run app: `npx expo start`
+
+### Firebase mobile env setup
+
+Firebase does not use a Postgres-style database URL in mobile. Configure Firebase client values in `apps/mobile/.env`:
+
+```env
+EXPO_PUBLIC_FIREBASE_API_KEY=your_api_key
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+EXPO_PUBLIC_FIREBASE_APP_ID=your_app_id
+EXPO_PUBLIC_API_BASE_URL=http://172.16.202.63:8000
+```
+
+Get these values from Firebase Console -> Project Settings -> General -> Your apps -> Web app config.
+Keep `apps/mobile/.env` local and do not commit it.
 
 ## Push notifications (Expo + FCM)
 
@@ -139,7 +200,7 @@ Backend tests:
 1. `cd apps/api`
 2. `pytest -q`
 
-Tests cover auth, route protection, dashboard, health tips, symptom checker, device registration, and chat (including fallback and safety wording).
+Tests cover auth, route protection, dashboard, health tips, symptom checker, device registration, chat, clinics, appointments, medications, and admin controls (including role-based restrictions).
 
 ## Symptom checker (Phase 3)
 

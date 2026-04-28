@@ -1,8 +1,11 @@
 from fastapi import APIRouter, Depends
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.db.session import get_db
+from app.models.appointment import Appointment, AppointmentStatus
+from app.models.medication import Medication
 from app.models.user import User, UserRole
 from app.schemas.dashboard import DashboardResponse, QuickAction
 from app.services.tips_service import get_daily_tip
@@ -17,6 +20,18 @@ DISCLAIMER_TEXT = (
 @router.get("/dashboard", response_model=DashboardResponse)
 def get_dashboard(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     daily_tip = get_daily_tip(db)
+    upcoming = db.execute(
+        select(Appointment)
+        .where(
+            Appointment.user_id == current_user.id,
+            Appointment.status.in_([AppointmentStatus.PENDING, AppointmentStatus.SENT, AppointmentStatus.CONFIRMED]),
+        )
+        .order_by(Appointment.created_at.desc())
+        .limit(1)
+    ).scalar_one_or_none()
+    active_med_count = db.execute(
+        select(Medication).where(Medication.user_id == current_user.id, Medication.active.is_(True))
+    ).scalars().all()
     quick_actions = [
         QuickAction(
             key="symptoms",
@@ -63,8 +78,16 @@ def get_dashboard(current_user: User = Depends(get_current_user), db: Session = 
             else "Drink water throughout the day and get enough rest."
         ),
         quick_actions=quick_actions,
-        upcoming_appointment="No upcoming appointments yet.",
-        medication_preview="No medications scheduled for today.",
+        upcoming_appointment=(
+            f"{upcoming.clinic_name} on {upcoming.preferred_date} at {upcoming.preferred_time}"
+            if upcoming
+            else "No upcoming appointments yet."
+        ),
+        medication_preview=(
+            f"{len(active_med_count)} active medication reminder(s)."
+            if active_med_count
+            else "No medications scheduled for today."
+        ),
         show_admin_shortcut=current_user.role == UserRole.ADMIN,
         disclaimer=DISCLAIMER_TEXT,
     )
