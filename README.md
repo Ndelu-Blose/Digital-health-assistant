@@ -115,7 +115,11 @@ Future implementation checklist:
 4. Copy `.env.example` to `.env` and set **`DATABASE_URL`** to your Postgres connection string.
 5. Optional admin seed: `python -m scripts.seed_admin`
 6. Optional tips seed: `python -m scripts.seed_health_tips`
-7. Run API: `uvicorn app.main:app --reload`
+7. Run API **from `apps/api`** (required so Python can import `app.main`; otherwise you get `No module named 'app'`):
+
+   `uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
+
+   Or use `apps/api/run_dev.ps1` (PowerShell) / `apps/api/run_dev.sh` (bash), which `cd` to `apps/api` for you.
 
 ## Mobile setup
 
