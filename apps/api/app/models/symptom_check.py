@@ -9,7 +9,7 @@ class SymptomCheck(Base):
     __tablename__ = "symptom_checks"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    user_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
     symptoms: Mapped[str] = mapped_column(Text, nullable=False)
     duration: Mapped[str] = mapped_column(String(40), nullable=False)
     severity: Mapped[str] = mapped_column(String(20), nullable=False)
