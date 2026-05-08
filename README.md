@@ -113,9 +113,10 @@ Future implementation checklist:
 2. Create a virtual env and activate it.
 3. `pip install -r requirements.txt`
 4. Copy `.env.example` to `.env` and set **`DATABASE_URL`** to your Postgres connection string.
-5. Optional admin seed: `python -m scripts.seed_admin`
-6. Optional tips seed: `python -m scripts.seed_health_tips`
-7. Run API **from `apps/api`** (required so Python can import `app.main`; otherwise you get `No module named 'app'`):
+5. Run DB migrations: `alembic -c alembic.ini upgrade head`
+6. Optional admin seed: `python -m scripts.seed_admin`
+7. Optional tips seed: `python -m scripts.seed_health_tips`
+8. Run API **from `apps/api`** (required so Python can import `app.main`; otherwise you get `No module named 'app'`):
 
    `uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
 
@@ -184,6 +185,8 @@ Push notifications **do not work reliably in Expo Go**. Use a **development buil
 After login, on a supported device, the app can request notification permission, obtain an Expo push token, and call:
 
 - `POST /notifications/register-device` with body `{ "token": "<ExponentPushToken[...]>", "platform": "android" | "ios" }`
+- Admin dispatch trigger: `POST /notifications/dispatch-medication-reminders`
+- Admin retry trigger: `POST /notifications/retry-dispatches`
 
 Tokens are stored in **`device_tokens`** (`user_id` + `token`, unique pair). **FastAPI** remains the place that decides *when* to send; FCM delivers *to the device*.
 

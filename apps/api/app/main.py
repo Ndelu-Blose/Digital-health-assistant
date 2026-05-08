@@ -17,6 +17,7 @@ from app.models.appointment import Appointment  # noqa: F401
 from app.models.health_tip import HealthTip  # noqa: F401
 from app.models.medication import Medication  # noqa: F401
 from app.models.medication_log import MedicationLog  # noqa: F401
+from app.models.notification_dispatch import NotificationDispatch  # noqa: F401
 from app.models.device_token import DeviceToken  # noqa: F401
 from app.models.chat_message import ChatMessage  # noqa: F401
 from app.models.clinic import Clinic  # noqa: F401
@@ -28,9 +29,8 @@ app = FastAPI(title="Digital Health Assistant API")
 
 @app.on_event("startup")
 def startup():
-    # Temporarily disabled while migrating data/auth to Firebase.
-    # Base.metadata.create_all(bind=engine)
-    pass
+    # Schema creation is handled by migrations (see db/alembic).
+    return
 
 
 app.include_router(health_router)
