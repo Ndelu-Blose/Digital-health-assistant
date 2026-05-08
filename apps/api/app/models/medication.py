@@ -10,7 +10,7 @@ class Medication(Base):
     __tablename__ = "medications"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(String(128), ForeignKey("users.id"), nullable=False, index=True)
     medicine_name: Mapped[str] = mapped_column(String(180), nullable=False)
     dosage: Mapped[str] = mapped_column(String(120), nullable=False)
     time: Mapped[str] = mapped_column(String(20), nullable=False)

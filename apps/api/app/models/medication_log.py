@@ -17,7 +17,7 @@ class MedicationLog(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     medication_id: Mapped[str] = mapped_column(String(36), ForeignKey("medications.id"), nullable=False, index=True)
-    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False, index=True)
+    user_id: Mapped[str] = mapped_column(String(128), ForeignKey("users.id"), nullable=False, index=True)
     date: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     action: Mapped[MedicationLogAction] = mapped_column(Enum(MedicationLogAction), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
