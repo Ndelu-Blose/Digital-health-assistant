@@ -15,6 +15,8 @@ _COL_TIPS = "health_tips"
 _COL_SYMPTOMS = "symptom_checks"
 _COL_CHAT = "chat_messages"
 _COL_CLINICS = "clinics"
+_COL_HOSPITALS = "hospitals"
+_COL_PHARMACIES = "pharmacies"
 _COL_APPOINTMENTS = "appointments"
 _COL_MEDICATIONS = "medications"
 _COL_MED_LOGS = "medication_logs"
@@ -28,6 +30,8 @@ _IN_MEMORY_DB: dict[str, dict[str, dict[str, Any]]] = {
     _COL_SYMPTOMS: {},
     _COL_CHAT: {},
     _COL_CLINICS: {},
+    _COL_HOSPITALS: {},
+    _COL_PHARMACIES: {},
     _COL_APPOINTMENTS: {},
     _COL_MEDICATIONS: {},
     _COL_MED_LOGS: {},
@@ -112,6 +116,14 @@ class FirestoreStore:
     @property
     def clinics(self):
         return _COL_CLINICS if self._memory else self.db.collection(_COL_CLINICS)
+
+    @property
+    def hospitals(self):
+        return _COL_HOSPITALS if self._memory else self.db.collection(_COL_HOSPITALS)
+
+    @property
+    def pharmacies(self):
+        return _COL_PHARMACIES if self._memory else self.db.collection(_COL_PHARMACIES)
 
     @property
     def appointments(self):

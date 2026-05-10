@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     seed_admin_password: str = "ChangeMe123!"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.0-flash"
+    google_places_api_key: str = ""
     # Firebase Admin credentials for verifying mobile ID tokens (JSON string or path to service account file).
     firebase_service_account_json: str = ""
     firebase_service_account_path: str = ""

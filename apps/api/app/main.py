@@ -4,7 +4,7 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.admin import router as admin_router
 from app.api.routes.appointments import router as appointments_router
 from app.api.routes.chat import router as chat_router
-from app.api.routes.clinics import router as clinics_router
+from app.api.routes.clinics import healthcare_router, router as clinics_router
 from app.api.routes.dashboard import router as dashboard_router
 from app.api.routes.health import router as health_router
 from app.api.routes.notifications import router as notifications_router
@@ -39,6 +39,7 @@ app.include_router(symptoms_router)
 app.include_router(notifications_router)
 app.include_router(chat_router)
 app.include_router(clinics_router)
+app.include_router(healthcare_router)
 app.include_router(appointments_router)
 app.include_router(medications_router)
 app.include_router(admin_router)
