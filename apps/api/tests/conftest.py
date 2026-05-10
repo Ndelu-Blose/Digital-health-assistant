@@ -5,21 +5,21 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-os.environ["DATABASE_URL"] = "sqlite+pysqlite:///:memory:"
 os.environ["JWT_SECRET_KEY"] = "test_secret_key"
+os.environ["REMINDERS_SCHEDULER_ENABLED"] = "false"
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from app.db.base import Base  # noqa: E402
-from app.db.session import engine  # noqa: E402
 from app.main import app  # noqa: E402
+from app.services.firestore_store import _IN_MEMORY_DB  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
-def setup_db():
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
+def setup_firestore():
+    for collection in _IN_MEMORY_DB.values():
+        collection.clear()
     yield
-    Base.metadata.drop_all(bind=engine)
+    for collection in _IN_MEMORY_DB.values():
+        collection.clear()
 
 
 @pytest.fixture

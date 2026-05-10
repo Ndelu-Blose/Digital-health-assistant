@@ -1,10 +1,6 @@
 from uuid import uuid4
 
-from sqlalchemy import select
-
-from app.db.base import Base
-from app.db.session import SessionLocal, engine
-from app.models.clinic import Clinic
+from app.services.firestore_store import FirestoreStore, now_utc
 
 SEED_CLINICS = [
     {"name": "Groote Schuur Hospital", "type": "Hospital", "province": "Western Cape", "city": "Cape Town", "address": "Main Road, Observatory, Cape Town", "phone": "+27 21 404 9111", "email": "info@gsh.gov.za", "latitude": -33.9406, "longitude": 18.4631, "services": "Emergency, Surgery, Specialist care", "opening_hours": "24 hours"},
@@ -23,19 +19,13 @@ SEED_CLINICS = [
 
 
 def run_seed() -> None:
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        existing = db.execute(select(Clinic)).scalars().all()
-        if existing:
-            print("Clinics already seeded.")
-            return
-        for row in SEED_CLINICS:
-            db.add(Clinic(id=str(uuid4()), **row))
-        db.commit()
-        print(f"Seeded {len(SEED_CLINICS)} clinics.")
-    finally:
-        db.close()
+    store = FirestoreStore()
+    if store.query_all(store.clinics, limit=1):
+        print("Clinics already seeded.")
+        return
+    for row in SEED_CLINICS:
+        store.add(store.clinics, {"created_at": now_utc(), "updated_at": now_utc(), **row}, doc_id=str(uuid4()))
+    print(f"Seeded {len(SEED_CLINICS)} clinics.")
 
 
 if __name__ == "__main__":

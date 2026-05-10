@@ -1,52 +1,37 @@
 from datetime import date
-from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
-from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
-from app.db.session import get_db
-from app.models.medication import Medication
-from app.models.medication_log import MedicationLog, MedicationLogAction
-from app.models.user import User
+from app.schemas.events import EventType
 from app.schemas.medications import MedicationCreateRequest, MedicationResponse, MedicationUpdateRequest, MedicationWithStreakResponse
+from app.services.event_service import log_health_event
+from app.services.firestore_repositories import (
+    add_medication_log,
+    create_medication as create_medication_repo,
+    delete_medication as delete_medication_repo,
+    list_medications as list_medications_repo,
+    medication_streak_days,
+    update_medication as update_medication_repo,
+)
+from app.services.gamification_service import weekly_adherence_snapshot
 
 router = APIRouter(prefix="/medications", tags=["medications"])
 
 
-def _get_streak_days(db: Session, medication_id: str, user_id: str) -> int:
-    logs = db.execute(
-        select(MedicationLog)
-        .where(
-            MedicationLog.medication_id == medication_id,
-            MedicationLog.user_id == user_id,
-            MedicationLog.action == MedicationLogAction.TAKEN,
-        )
-        .order_by(MedicationLog.date.desc())
-    ).scalars().all()
-    if not logs:
-        return 0
-    taken_dates = {item.date for item in logs}
-    streak = 0
-    cursor = date.today()
-    while cursor.isoformat() in taken_dates:
-        streak += 1
-        cursor = date.fromordinal(cursor.toordinal() - 1)
-    return streak
+def _get_streak_days(medication_id: str, user_id: str) -> int:
+    return medication_streak_days(user_id, medication_id)
 
 
 @router.get("", response_model=list[MedicationWithStreakResponse])
-def list_medications(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    rows = db.execute(
-        select(Medication).where(Medication.user_id == current_user.id).order_by(Medication.created_at.desc())
-    ).scalars().all()
+def list_medications(current_user=Depends(get_current_user)):
+    rows = list_medications_repo(current_user.id)
     result: list[MedicationWithStreakResponse] = []
     for med in rows:
         result.append(
             MedicationWithStreakResponse(
-                medication=MedicationResponse.model_validate(med, from_attributes=True),
-                streak_days=_get_streak_days(db, med.id, current_user.id),
+                medication=MedicationResponse(**med),
+                streak_days=_get_streak_days(med["id"], current_user.id),
             )
         )
     return result
@@ -55,92 +40,65 @@ def list_medications(current_user: User = Depends(get_current_user), db: Session
 @router.post("", response_model=MedicationResponse, status_code=status.HTTP_201_CREATED)
 def create_medication(
     payload: MedicationCreateRequest,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
-    med = Medication(id=str(uuid4()), user_id=current_user.id, **payload.model_dump())
-    db.add(med)
-    db.commit()
-    db.refresh(med)
-    return MedicationResponse.model_validate(med, from_attributes=True)
+    med = create_medication_repo(current_user.id, payload.model_dump())
+    log_health_event(
+        current_user.id,
+        EventType.MEDICATION_CREATED,
+        {"medication_id": med["id"], "summary": f"Medication added: {med['medicine_name']}"},
+    )
+    return MedicationResponse(**med)
 
 
 @router.patch("/{medication_id}", response_model=MedicationResponse)
 def update_medication(
     medication_id: str,
     payload: MedicationUpdateRequest,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
-    med = db.execute(
-        select(Medication).where(Medication.id == medication_id, Medication.user_id == current_user.id)
-    ).scalar_one_or_none()
-    if not med:
+    med = update_medication_repo(medication_id, payload.model_dump(exclude_unset=True))
+    if not med or med.get("user_id") != current_user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medication not found")
-    for key, value in payload.model_dump(exclude_unset=True).items():
-        setattr(med, key, value)
-    db.add(med)
-    db.commit()
-    db.refresh(med)
-    return MedicationResponse.model_validate(med, from_attributes=True)
+    return MedicationResponse(**med)
 
 
-def _mark_action(db: Session, medication_id: str, user_id: str, action: MedicationLogAction) -> MedicationWithStreakResponse:
-    med = db.execute(select(Medication).where(Medication.id == medication_id, Medication.user_id == user_id)).scalar_one_or_none()
+def _mark_action(medication_id: str, user_id: str, action: str) -> MedicationWithStreakResponse:
+    meds = list_medications_repo(user_id)
+    med = next((m for m in meds if m["id"] == medication_id), None)
     if not med:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medication not found")
-    today = date.today().isoformat()
-    existing = db.execute(
-        select(MedicationLog).where(
-            MedicationLog.medication_id == medication_id,
-            MedicationLog.user_id == user_id,
-            MedicationLog.date == today,
-        )
-    ).scalar_one_or_none()
-    if existing:
-        existing.action = action
-        db.add(existing)
-    else:
-        db.add(
-            MedicationLog(
-                id=str(uuid4()),
-                medication_id=medication_id,
-                user_id=user_id,
-                date=today,
-                action=action,
-            )
-        )
-    db.commit()
-    db.refresh(med)
+    add_medication_log(user_id, medication_id, action)
+    log_health_event(
+        user_id,
+        EventType.MEDICATION_TAKEN if action == "TAKEN" else EventType.MEDICATION_SKIPPED,
+        {"medication_id": medication_id, "summary": f"Medication {action.lower()} recorded"},
+    )
     return MedicationWithStreakResponse(
-        medication=MedicationResponse.model_validate(med, from_attributes=True),
-        streak_days=_get_streak_days(db, med.id, user_id),
+        medication=MedicationResponse(**med),
+        streak_days=_get_streak_days(med["id"], user_id),
     )
 
 
 @router.patch("/{medication_id}/taken", response_model=MedicationWithStreakResponse)
-def mark_taken(medication_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return _mark_action(db, medication_id, current_user.id, MedicationLogAction.TAKEN)
+def mark_taken(medication_id: str, current_user=Depends(get_current_user)):
+    return _mark_action(medication_id, current_user.id, "TAKEN")
 
 
 @router.patch("/{medication_id}/skipped", response_model=MedicationWithStreakResponse)
-def mark_skipped(medication_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return _mark_action(db, medication_id, current_user.id, MedicationLogAction.SKIPPED)
+def mark_skipped(medication_id: str, current_user=Depends(get_current_user)):
+    return _mark_action(medication_id, current_user.id, "SKIPPED")
 
 
 @router.delete("/{medication_id}")
-def delete_medication(medication_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    med = db.execute(
-        select(Medication).where(Medication.id == medication_id, Medication.user_id == current_user.id)
-    ).scalar_one_or_none()
-    if not med:
+def delete_medication(medication_id: str, current_user=Depends(get_current_user)):
+    med = next((m for m in list_medications_repo(current_user.id) if m["id"] == medication_id), None)
+    if med is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medication not found")
-    db.execute(select(MedicationLog).where(MedicationLog.medication_id == medication_id))
-    logs = db.execute(
-        select(MedicationLog).where(MedicationLog.medication_id == medication_id, MedicationLog.user_id == current_user.id)
-    ).scalars().all()
-    for item in logs:
-        db.delete(item)
-    db.delete(med)
-    db.commit()
+    delete_medication_repo(medication_id)
     return {"deleted": True}
+
+
+@router.get("/adherence/weekly")
+def weekly_adherence(current_user=Depends(get_current_user)):
+    return weekly_adherence_snapshot(current_user.id)

@@ -1,43 +1,32 @@
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
 
 from app.api.deps import require_admin
-from app.db.session import get_db
-from app.models.appointment import Appointment, AppointmentStatus
-from app.models.clinic import Clinic
-from app.models.health_tip import HealthTip
-from app.models.user import User
 from app.schemas.appointments import AppointmentStatusUpdateRequest
+from app.services.firestore_repositories import admin_counts
+from app.services.firestore_store import FirestoreStore, now_utc
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
 
 @router.get("/dashboard")
-def admin_dashboard(_: User = Depends(require_admin), db: Session = Depends(get_db)):
-    total_users = db.execute(select(func.count(User.id))).scalar_one()
-    total_clinics = db.execute(select(func.count(Clinic.id))).scalar_one()
-    total_tips = db.execute(select(func.count(HealthTip.id))).scalar_one()
-    total_appointments = db.execute(select(func.count(Appointment.id))).scalar_one()
-    pending_appointments = db.execute(
-        select(func.count(Appointment.id)).where(Appointment.status == AppointmentStatus.PENDING)
-    ).scalar_one()
-    recent = db.execute(select(Appointment).order_by(Appointment.created_at.desc()).limit(5)).scalars().all()
+def admin_dashboard(_=Depends(require_admin)):
+    stats = admin_counts()
+    recent = stats["recent_appointments"]
     return {
-        "total_users": total_users,
-        "total_clinics": total_clinics,
-        "total_tips": total_tips,
-        "total_appointments": total_appointments,
-        "pending_appointments": pending_appointments,
+        "total_users": stats["total_users"],
+        "total_clinics": stats["total_clinics"],
+        "total_tips": stats["total_tips"],
+        "total_appointments": stats["total_appointments"],
+        "pending_appointments": stats["pending_appointments"],
         "recent_appointments": [
             {
-                "id": row.id,
-                "clinic_name": row.clinic_name,
-                "status": row.status.value,
-                "preferred_date": row.preferred_date,
-                "preferred_time": row.preferred_time,
+                "id": row["id"],
+                "clinic_name": row.get("clinic_name"),
+                "status": row.get("status"),
+                "preferred_date": row.get("preferred_date"),
+                "preferred_time": row.get("preferred_time"),
             }
             for row in recent
         ],
@@ -45,17 +34,18 @@ def admin_dashboard(_: User = Depends(require_admin), db: Session = Depends(get_
 
 
 @router.get("/appointments")
-def list_admin_appointments(_: User = Depends(require_admin), db: Session = Depends(get_db)):
-    rows = db.execute(select(Appointment).order_by(Appointment.created_at.desc())).scalars().all()
+def list_admin_appointments(_=Depends(require_admin)):
+    store = FirestoreStore()
+    rows = store.query_all(store.appointments, order_by="created_at", desc=True)
     return [
         {
-            "id": row.id,
-            "user_id": row.user_id,
-            "clinic_name": row.clinic_name,
-            "status": row.status.value,
-            "reason": row.reason,
-            "preferred_date": row.preferred_date,
-            "preferred_time": row.preferred_time,
+            "id": row["id"],
+            "user_id": row.get("user_id"),
+            "clinic_name": row.get("clinic_name"),
+            "status": row.get("status"),
+            "reason": row.get("reason"),
+            "preferred_date": row.get("preferred_date"),
+            "preferred_time": row.get("preferred_time"),
         }
         for row in rows
     ]
@@ -65,84 +55,74 @@ def list_admin_appointments(_: User = Depends(require_admin), db: Session = Depe
 def update_admin_appointment_status(
     appointment_id: str,
     payload: AppointmentStatusUpdateRequest,
-    _: User = Depends(require_admin),
-    db: Session = Depends(get_db),
+    _=Depends(require_admin),
 ):
-    appointment = db.execute(select(Appointment).where(Appointment.id == appointment_id)).scalar_one_or_none()
+    store = FirestoreStore()
+    appointment = store.get(store.appointments, appointment_id)
     if not appointment:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Appointment not found")
-    try:
-        appointment.status = AppointmentStatus(payload.status)
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid status") from exc
-    db.add(appointment)
-    db.commit()
-    db.refresh(appointment)
-    return {"id": appointment.id, "status": appointment.status.value}
+    appointment["status"] = payload.status.lower()
+    appointment["updated_at"] = now_utc()
+    store.set(store.appointments, appointment_id, appointment)
+    return {"id": appointment["id"], "status": appointment["status"]}
 
 
 @router.post("/clinics")
-def create_clinic(payload: dict, _: User = Depends(require_admin), db: Session = Depends(get_db)):
-    clinic = Clinic(id=str(uuid4()), **payload)
-    db.add(clinic)
-    db.commit()
-    db.refresh(clinic)
-    return {"id": clinic.id}
+def create_clinic(payload: dict, _=Depends(require_admin)):
+    store = FirestoreStore()
+    row = store.add(store.clinics, {"created_at": now_utc(), "updated_at": now_utc(), **payload}, doc_id=str(uuid4()))
+    return {"id": row["id"]}
 
 
 @router.patch("/clinics/{clinic_id}")
-def update_clinic(clinic_id: str, payload: dict, _: User = Depends(require_admin), db: Session = Depends(get_db)):
-    clinic = db.execute(select(Clinic).where(Clinic.id == clinic_id)).scalar_one_or_none()
+def update_clinic(clinic_id: str, payload: dict, _=Depends(require_admin)):
+    store = FirestoreStore()
+    clinic = store.get(store.clinics, clinic_id)
     if not clinic:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Clinic not found")
-    for key, value in payload.items():
-        if hasattr(clinic, key):
-            setattr(clinic, key, value)
-    db.add(clinic)
-    db.commit()
+    clinic.update(payload)
+    clinic["updated_at"] = now_utc()
+    store.set(store.clinics, clinic_id, clinic)
     return {"updated": True}
 
 
 @router.delete("/clinics/{clinic_id}")
-def delete_clinic(clinic_id: str, _: User = Depends(require_admin), db: Session = Depends(get_db)):
-    clinic = db.execute(select(Clinic).where(Clinic.id == clinic_id)).scalar_one_or_none()
+def delete_clinic(clinic_id: str, _=Depends(require_admin)):
+    store = FirestoreStore()
+    clinic = store.get(store.clinics, clinic_id)
     if not clinic:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Clinic not found")
-    linked = db.execute(select(Appointment).where(Appointment.clinic_id == clinic_id).limit(1)).scalar_one_or_none()
+    linked = store.query_eq(store.appointments, "clinic_id", clinic_id, limit=1)
     if linked:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Clinic has appointments")
-    db.delete(clinic)
-    db.commit()
+    store.delete(store.clinics, clinic_id)
     return {"deleted": True}
 
 
 @router.post("/tips")
-def create_tip(payload: dict, _: User = Depends(require_admin), db: Session = Depends(get_db)):
-    tip = HealthTip(id=str(uuid4()), **payload)
-    db.add(tip)
-    db.commit()
-    db.refresh(tip)
-    return {"id": tip.id}
+def create_tip(payload: dict, _=Depends(require_admin)):
+    store = FirestoreStore()
+    tip = store.add(store.tips, {"created_at": now_utc(), **payload}, doc_id=str(uuid4()))
+    return {"id": tip["id"]}
 
 
 @router.patch("/tips/{tip_id}")
-def update_tip(tip_id: str, payload: dict, _: User = Depends(require_admin), db: Session = Depends(get_db)):
-    tip = db.execute(select(HealthTip).where(HealthTip.id == tip_id)).scalar_one_or_none()
+def update_tip(tip_id: str, payload: dict, _=Depends(require_admin)):
+    store = FirestoreStore()
+    tip = store.get(store.tips, tip_id)
     if not tip:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Health tip not found")
-    for key, value in payload.items():
-        if hasattr(tip, key):
-            setattr(tip, key, value)
-    db.add(tip)
-    db.commit()
+    tip.update(payload)
+    tip["updated_at"] = now_utc()
+    store.set(store.tips, tip_id, tip)
     return {"updated": True}
 
 
 @router.delete("/tips/{tip_id}")
-def delete_tip(tip_id: str, _: User = Depends(require_admin), db: Session = Depends(get_db)):
-    tip = db.execute(select(HealthTip).where(HealthTip.id == tip_id)).scalar_one_or_none()
+def delete_tip(tip_id: str, _=Depends(require_admin)):
+    store = FirestoreStore()
+    tip = store.get(store.tips, tip_id)
     if not tip:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Health tip not found")
-    db.delete(tip)
-    db.commit()
+    store.delete(store.tips, tip_id)
     return {"deleted": True}

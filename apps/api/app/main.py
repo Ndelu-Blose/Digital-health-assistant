@@ -11,25 +11,23 @@ from app.api.routes.notifications import router as notifications_router
 from app.api.routes.symptoms import router as symptoms_router
 from app.api.routes.tips import router as tips_router
 from app.api.routes.medications import router as medications_router
-from app.db.base import Base
-from app.db.session import engine
-from app.models.appointment import Appointment  # noqa: F401
-from app.models.health_tip import HealthTip  # noqa: F401
-from app.models.medication import Medication  # noqa: F401
-from app.models.medication_log import MedicationLog  # noqa: F401
-from app.models.notification_dispatch import NotificationDispatch  # noqa: F401
-from app.models.device_token import DeviceToken  # noqa: F401
-from app.models.chat_message import ChatMessage  # noqa: F401
-from app.models.clinic import Clinic  # noqa: F401
-from app.models.symptom_check import SymptomCheck  # noqa: F401
-from app.models.user import User  # noqa: F401
+from app.api.routes.profile import router as profile_router
+from app.api.routes.timeline import router as timeline_router
+from app.api.routes.metrics import router as metrics_router
+from app.services.reminder_scheduler import start_reminder_scheduler, stop_reminder_scheduler
 
 app = FastAPI(title="Digital Health Assistant API")
 
 
 @app.on_event("startup")
 def startup():
-    # Schema creation is handled by migrations (see db/alembic).
+    start_reminder_scheduler()
+    return
+
+
+@app.on_event("shutdown")
+def shutdown():
+    stop_reminder_scheduler()
     return
 
 
@@ -44,3 +42,6 @@ app.include_router(clinics_router)
 app.include_router(appointments_router)
 app.include_router(medications_router)
 app.include_router(admin_router)
+app.include_router(profile_router)
+app.include_router(timeline_router)
+app.include_router(metrics_router)

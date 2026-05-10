@@ -1,18 +1,11 @@
-import json
-from uuid import uuid4
-
-from sqlalchemy import desc, select
-from sqlalchemy.orm import Session
-
-from app.models.symptom_check import SymptomCheck
-from app.schemas.symptoms import SymptomCheckHistoryItem, SymptomCheckRequest, UrgencyLevel
+from app.schemas.symptoms import SymptomCheckRequest, UrgencyLevel
 
 EMERGENCY_NUMBER_TEXT = (
     "For medical emergencies in South Africa, call 10177 or go to the nearest emergency department."
 )
 
 
-def evaluate_symptoms(payload: SymptomCheckRequest) -> tuple[UrgencyLevel, str, str]:
+def evaluate_symptoms(payload: SymptomCheckRequest, *, recurrence_count: int = 0, recent_skipped_meds: int = 0) -> tuple[UrgencyLevel, str, str]:
     symptoms = {symptom.strip().lower() for symptom in payload.symptoms}
     severity = payload.severity.strip().lower()
     duration = payload.duration.strip().lower()
@@ -22,6 +15,20 @@ def evaluate_symptoms(payload: SymptomCheckRequest) -> tuple[UrgencyLevel, str, 
             UrgencyLevel.EMERGENCY,
             "These symptoms may be associated with a serious urgent condition that needs immediate medical attention.",
             f"Seek emergency care immediately. {EMERGENCY_NUMBER_TEXT} Please consult a healthcare professional.",
+        )
+
+    if severity == "severe" and recurrence_count >= 2:
+        return (
+            UrgencyLevel.URGENT,
+            "These symptoms appear to be recurring with severe intensity and may need urgent assessment.",
+            "Seek urgent same-day care. If symptoms worsen suddenly, call 10177 immediately.",
+        )
+
+    if recent_skipped_meds >= 2 and severity in {"moderate", "severe"}:
+        return (
+            UrgencyLevel.URGENT,
+            "Recent missed medication doses may be contributing to worsening symptoms.",
+            "Consult a healthcare professional urgently and review your medication plan today.",
         )
 
     if "vomiting" in symptoms and "dizziness" in symptoms:
@@ -57,39 +64,3 @@ def evaluate_symptoms(payload: SymptomCheckRequest) -> tuple[UrgencyLevel, str, 
         "These symptoms may be associated with a non-specific health concern that needs clinical advice.",
         "Please arrange a consultation if symptoms continue, worsen, or worry you. Please consult a healthcare professional.",
     )
-
-
-def create_symptom_check(db: Session, user_id: str, payload: SymptomCheckRequest) -> SymptomCheck:
-    level, explanation, next_steps = evaluate_symptoms(payload)
-    check = SymptomCheck(
-        id=str(uuid4()),
-        user_id=user_id,
-        symptoms=json.dumps(payload.symptoms),
-        duration=payload.duration,
-        severity=payload.severity,
-        result_level=level.value,
-        possible_explanation=explanation,
-        recommended_next_steps=next_steps,
-    )
-    db.add(check)
-    db.commit()
-    db.refresh(check)
-    return check
-
-
-def get_symptom_history(db: Session, user_id: str) -> list[SymptomCheckHistoryItem]:
-    stmt = select(SymptomCheck).where(SymptomCheck.user_id == user_id).order_by(desc(SymptomCheck.created_at))
-    rows = db.execute(stmt).scalars().all()
-    return [
-        SymptomCheckHistoryItem(
-            id=row.id,
-            symptoms=json.loads(row.symptoms),
-            duration=row.duration,
-            severity=row.severity,
-            result_level=UrgencyLevel(row.result_level),
-            possible_explanation=row.possible_explanation,
-            recommended_next_steps=row.recommended_next_steps,
-            created_at=row.created_at,
-        )
-        for row in rows
-    ]

@@ -1,34 +1,33 @@
 # Digital Health Assistant (MVP)
 
-Expo React Native client + **FastAPI** backend + **Postgres** for application data. Push delivery uses **Firebase Cloud Messaging (FCM)** on supported platforms; Firebase is **not** the primary backend, auth provider, or database.
+Expo React Native client + **FastAPI** backend + **Firestore** for application data. Push delivery uses **Firebase Cloud Messaging (FCM)** on supported platforms.
 
 ## Architecture responsibilities
 
 | Layer | Responsibility |
 |--------|------------------|
 | **FastAPI** (`apps/api`) | Authentication (JWT), business rules, symptom checker logic, **AI health chat (Gemini via server-only API key)**, appointments, medications, health tips, device token registration, and any future scheduling/send orchestration. |
-| **Postgres** | Source of truth for persisted app data. The API connects via `DATABASE_URL` (SQLAlchemy). |
-| **Firebase / FCM** | Push notification delivery to devices (and optionally **Firebase Analytics** for product insights). FCM does **not** replace FastAPI, user auth, or Postgres. |
+| **Firestore** | Source of truth for persisted app data (users, tips, symptoms, chat, clinics, appointments, medications, logs, device tokens, notification dispatches). |
+| **Firebase / FCM** | Firestore data store, token verification, and push notification delivery to devices (and optionally **Firebase Analytics** for product insights). |
 | **Expo mobile app** (`apps/mobile`) | User interface, secure session storage, and registering the device with the API for push (Expo push token → FastAPI). |
 
-### Database: Postgres, not “Supabase the product”
+### Database: Firestore
 
-- The database is **PostgreSQL**, configured through **`DATABASE_URL`** in the API environment (see `apps/api/.env.example`).
-- **Supabase is optional** only as a **hosted Postgres** (or adjacent) provider. You can use any Postgres you control: local Docker, managed cloud Postgres, etc.
-- You do **not** need Supabase Auth, Supabase Realtime, or Supabase as your app database layer unless you choose to add them later.
+- Backend persistence is **Firestore** via Firebase Admin SDK credentials in `apps/api/.env`.
+- The API no longer requires SQLAlchemy, Alembic, or a `DATABASE_URL`.
 
 ### Firebase: notifications (and optional analytics) only
 
 - **Firebase is used for push notifications** through **FCM**, integrated with the app via **Expo’s push notification pipeline** (e.g. `expo-notifications`, EAS credentials, `google-services.json` on Android for FCM wiring).
 - On **Android**, FCM is the typical delivery path behind Expo’s push layer.
 - **Optional:** **Firebase Analytics** for engagement and feature usage insights.
-- **Firebase must not** be described or used as a replacement for the **FastAPI** API, **JWT auth**, or the **Postgres** source of truth.
+- **FastAPI** remains the application API and business logic layer on top of Firestore.
 
 ## Stack
 
 - **Mobile:** Expo React Native (`apps/mobile`)
 - **API:** FastAPI (`apps/api`)
-- **Database:** PostgreSQL via `DATABASE_URL` (any host; Supabase optional only as Postgres)
+- **Database:** Firestore
 - **Auth:** Backend-managed email/password + JWT (7-day expiry)
 - **Push:** Expo push pipeline + FCM (Android); optional Firebase Analytics
 - **AI chat:** Google Gemini (`GEMINI_API_KEY` on the API only); optional symptom-check context passed by id
@@ -112,11 +111,10 @@ Future implementation checklist:
 1. `cd apps/api`
 2. Create a virtual env and activate it.
 3. `pip install -r requirements.txt`
-4. Copy `.env.example` to `.env` and set **`DATABASE_URL`** to your Postgres connection string.
-5. Run DB migrations: `alembic -c alembic.ini upgrade head`
-6. Optional admin seed: `python -m scripts.seed_admin`
-7. Optional tips seed: `python -m scripts.seed_health_tips`
-8. Run API **from `apps/api`** (required so Python can import `app.main`; otherwise you get `No module named 'app'`):
+4. Copy `.env.example` to `.env` and configure Firebase Admin credentials (`FIREBASE_SERVICE_ACCOUNT_PATH` or `FIREBASE_SERVICE_ACCOUNT_JSON`).
+5. Optional admin seed: `python -m scripts.seed_admin`
+6. Optional tips seed: `python -m scripts.seed_health_tips`
+7. Run API **from `apps/api`** (required so Python can import `app.main`; otherwise you get `No module named 'app'`):
 
    `uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`
 
@@ -187,16 +185,24 @@ After login, on a supported device, the app can request notification permission,
 - `POST /notifications/register-device` with body `{ "token": "<ExponentPushToken[...]>", "platform": "android" | "ios" }`
 - Admin dispatch trigger: `POST /notifications/dispatch-medication-reminders`
 - Admin retry trigger: `POST /notifications/retry-dispatches`
+- APScheduler auto-dispatch (default): background cycle runs every 60 seconds in the API process.
 
 Tokens are stored in **`device_tokens`** (`user_id` + `token`, unique pair). **FastAPI** remains the place that decides *when* to send; FCM delivers *to the device*.
 
-### Product next step
+### Scheduler controls
 
-Say **“connect notifications to medications”** to wire schedules/triggers and send logic against stored tokens.
+Set in `apps/api/.env`:
+
+```env
+REMINDERS_SCHEDULER_ENABLED=true
+REMINDERS_SCHEDULER_INTERVAL_SECONDS=60
+```
+
+The scheduler triggers reminder dispatch and retry loops automatically.
 
 ## Env notes
 
-- **`DATABASE_URL`:** Postgres connection string for the API (required for production-like runs; tests may use SQLite in memory).
+- **Firestore credentials:** `FIREBASE_SERVICE_ACCOUNT_PATH` or `FIREBASE_SERVICE_ACCOUNT_JSON` are required for production-like runs.
 - **Mobile:** `EXPO_PUBLIC_API_BASE_URL` for the API base URL.
 - If you use **Supabase only as Postgres**, any Supabase-specific keys stay **backend-only** and are unrelated to Firebase push.
 

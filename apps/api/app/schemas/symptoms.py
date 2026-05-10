@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 class UrgencyLevel(str, Enum):
     EMERGENCY = "EMERGENCY"
+    URGENT = "URGENT"
     CONSULT = "CONSULT"
     SELF_CARE = "SELF_CARE"
 

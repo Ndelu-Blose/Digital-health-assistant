@@ -19,6 +19,11 @@ class ChatSendRequest(BaseModel):
 class ChatSendResponse(BaseModel):
     reply: str
     used_fallback: bool
+    recommendation: str | None = None
+    why_this_advice: str | None = None
+    what_to_monitor: str | None = None
+    escalation_triggers: str | None = None
+    actions: list[str] = Field(default_factory=list)
 
 
 class ChatClearResponse(BaseModel):
