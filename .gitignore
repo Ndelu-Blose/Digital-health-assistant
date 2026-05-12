@@ -16,6 +16,10 @@ node_modules/
 dist/
 apps/mobile/google-services.json
 *-firebase-adminsdk*.json
+*firebase-adminsdk*.json
+*service-account*.json
+apps/mobile/firebase-adminsdk.json
+apps/api/firebase-adminsdk.json
 
 # OS
 .DS_Store
