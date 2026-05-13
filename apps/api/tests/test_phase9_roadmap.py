@@ -123,7 +123,7 @@ def test_triage_recurrence_and_medication_gamification(client):
         json={"symptoms": ["headache", "fatigue"], "duration": "today", "severity": "severe"},
     )
     assert check.status_code == 200
-    assert check.json()["urgency_level"] in {"URGENT", "CONSULT"}
+    assert check.json()["urgency_level"] in {"same_day_clinic", "emergency"}
 
     weekly = client.get("/medications/adherence/weekly", headers=headers)
     assert weekly.status_code == 200

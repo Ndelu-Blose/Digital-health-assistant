@@ -24,3 +24,9 @@ apps/api/firebase-adminsdk.json
 # OS
 .DS_Store
 Thumbs.db
+
+# Editor / local agent scratch
+.cursor/
+
+# Local API scratch helpers (kept out of version control intentionally)
+apps/api/list_firestore.py

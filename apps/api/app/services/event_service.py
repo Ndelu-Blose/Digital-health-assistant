@@ -30,6 +30,7 @@ def log_health_event(user_id: str, event_type: EventType, metadata: dict | None 
     return store.add(store.events, row)
 
 
-def list_events(user_id: str) -> list[dict]:
+def list_events(user_id: str, *, limit: int = 500) -> list[dict]:
+    """Recent health_events for a user, newest first (capped for latency)."""
     store = FirestoreStore()
-    return store.query_eq(store.events, "user_id", user_id, order_by="occurred_at", desc=True)
+    return store.query_eq(store.events, "user_id", user_id, order_by="occurred_at", desc=True, limit=limit)

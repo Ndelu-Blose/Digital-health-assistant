@@ -19,6 +19,9 @@ def _seed_healthcare_record(
         "hospitals": store.hospitals,
         "pharmacies": store.pharmacies,
     }[collection_name]
+    # Derive a unique phone per seeded doc so the production-level dedupe (which collapses rows
+    # that share a phone) does not treat unrelated test facilities as the same branch listing.
+    phone_suffix = f"{abs(hash(doc_id)) % 10000:04d}"
     store.add(
         collection,
         {
@@ -28,8 +31,8 @@ def _seed_healthcare_record(
             "active": True,
             "province": "KwaZulu-Natal",
             "city": "Durban",
-            "address": "Demo Address",
-            "phone": "+27310000000",
+            "address": f"Demo Address {doc_id}",
+            "phone": f"+2731000{phone_suffix}",
             "services": ["Emergency", "ICU"] if emergency_capable else ["Primary Healthcare"],
             "opening_hours": "24 hours" if open_24_hours else "Mon-Fri 08:00-16:00",
             "open_24_hours": open_24_hours,

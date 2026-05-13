@@ -127,6 +127,49 @@ Future implementation checklist:
 3. Copy `.env.example` to `.env`
 4. Run app: `npx expo start`
 
+### Healthcare facility data (authoritative)
+
+**Do not** seed clinics, hospitals, or pharmacies using generated suburb/name clones (for example
+`Some Hospital Berea 19`). That pattern destroys trust and is rejected by the API validation layer.
+
+**Allowed sources only:**
+
+1. **`apps/api/data/verified_facilities.seed.json`** — canonical rows you have verified; upsert from `apps/api`:
+   - `python scripts/upsert_verified_seed_facilities.py` (dry-run)
+   - `python scripts/upsert_verified_seed_facilities.py --apply`
+2. **Manual Firestore** — documents you create or edit in the Console (or another verified Admin process).
+
+The legacy `apps/api/scripts/seed_clinics.py` script **does not write** anymore; it prints instructions and exits.
+
+One-time discovery (Google Places → JSON for manual review, **not** Firestore):
+
+    python scripts/find_durban_facilities.py
+    python scripts/find_durban_facilities.py --dry-run   # print sample only, no file
+
+Writes `apps/api/data/durban_facility_candidates.json` when run without `--dry-run`.
+
+### Cleaning synthetic “suburb clone” facilities (API)
+
+Some demo datasets contained repeated rows such as `Addington Hospital Musgrave 5` (same phone, fake branch names). The API ships scripts to **remove those clones** and **upsert a tiny verified seed** (canonical Beatrice Street Clinic, Addington Hospital, Daynite Pharmacy) from `apps/api/data/verified_facilities.seed.json`.
+
+From `apps/api` (Firebase credentials required):
+
+1. Preview deletions: `python scripts/cleanup_synthetic_healthcare.py`
+2. Delete clones: `python scripts/cleanup_synthetic_healthcare.py --execute`
+3. Preview verified upserts: `python scripts/upsert_verified_seed_facilities.py`
+4. Apply verified upserts: `python scripts/upsert_verified_seed_facilities.py --apply`
+
+Re-audit coverage: `python scripts/report_facility_email_booking_coverage.py`
+
+Multi-signal duplicate report (same-phone buckets + optional weak geo/name pass):
+
+    python scripts/report_duplicate_facility_clusters.py
+    python scripts/report_duplicate_facility_clusters.py --weak-geo
+
+Trust / verification scoring for ranking keepers and future search: `app/services/facility_trust.py` and `app/services/facility_dedupe.py`.
+
+Import validation helpers live in `app/services/facility_validation.py` for future CSV/JSON importers.
+
 ### Firebase mobile env setup
 
 Firebase does not use a Postgres-style database URL in mobile. Configure Firebase client values in `apps/mobile/.env`:

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timezone
 from typing import Any
 import os
@@ -7,8 +8,11 @@ from uuid import uuid4
 
 import firebase_admin
 from firebase_admin import credentials, firestore
+from google.api_core.exceptions import FailedPrecondition
 
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 _COL_USERS = "users"
 _COL_TIPS = "health_tips"
@@ -18,6 +22,7 @@ _COL_CLINICS = "clinics"
 _COL_HOSPITALS = "hospitals"
 _COL_PHARMACIES = "pharmacies"
 _COL_APPOINTMENTS = "appointments"
+_COL_APPOINTMENT_REQUESTS = "appointment_requests"
 _COL_MEDICATIONS = "medications"
 _COL_MED_LOGS = "medication_logs"
 _COL_DEVICE_TOKENS = "device_tokens"
@@ -33,6 +38,7 @@ _IN_MEMORY_DB: dict[str, dict[str, dict[str, Any]]] = {
     _COL_HOSPITALS: {},
     _COL_PHARMACIES: {},
     _COL_APPOINTMENTS: {},
+    _COL_APPOINTMENT_REQUESTS: {},
     _COL_MEDICATIONS: {},
     _COL_MED_LOGS: {},
     _COL_DEVICE_TOKENS: {},
@@ -82,6 +88,10 @@ def _doc_to_dict(doc: firestore.DocumentSnapshot) -> dict[str, Any]:
         data["updated_at"] = _to_dt(data["updated_at"])
     if "dispatched_at" in data and data["dispatched_at"] is not None:
         data["dispatched_at"] = _to_dt(data["dispatched_at"])
+    if "responded_at" in data and data["responded_at"] is not None:
+        data["responded_at"] = _to_dt(data["responded_at"])
+    if "occurred_at" in data and data["occurred_at"] is not None:
+        data["occurred_at"] = _to_dt(data["occurred_at"])
     return data
 
 
@@ -128,6 +138,10 @@ class FirestoreStore:
     @property
     def appointments(self):
         return _COL_APPOINTMENTS if self._memory else self.db.collection(_COL_APPOINTMENTS)
+
+    @property
+    def appointment_requests(self):
+        return _COL_APPOINTMENT_REQUESTS if self._memory else self.db.collection(_COL_APPOINTMENT_REQUESTS)
 
     @property
     def medications(self):
@@ -199,7 +213,26 @@ class FirestoreStore:
             q = q.order_by(order_by, direction=firestore.Query.DESCENDING if desc else firestore.Query.ASCENDING)
         if limit is not None:
             q = q.limit(limit)
-        return [_doc_to_dict(doc) for doc in q.stream()]
+        try:
+            return [_doc_to_dict(doc) for doc in q.stream()]
+        except FailedPrecondition:
+            # Composite index for (field + order_by) not created yet. Fall back to filter-only
+            # and sort in Python so the API stays usable while the index is being built.
+            if not order_by:
+                raise
+            logger.warning(
+                "Firestore composite index missing for collection=%s field=%s order_by=%s; "
+                "falling back to client-side sort.",
+                getattr(collection, "id", str(collection)),
+                field,
+                order_by,
+            )
+            fallback = collection.where(field, "==", value)
+            rows = [_doc_to_dict(doc) for doc in fallback.stream()]
+            rows.sort(key=lambda x: x.get(order_by) or now_utc(), reverse=desc)
+            if limit is not None:
+                rows = rows[:limit]
+            return rows
 
     def query_all(self, collection, order_by: str | None = None, desc: bool = False, limit: int | None = None) -> list[dict[str, Any]]:
         if self._memory:
@@ -212,4 +245,18 @@ class FirestoreStore:
             q = q.order_by(order_by, direction=firestore.Query.DESCENDING if desc else firestore.Query.ASCENDING)
         if limit is not None:
             q = q.limit(limit)
-        return [_doc_to_dict(doc) for doc in q.stream()]
+        try:
+            return [_doc_to_dict(doc) for doc in q.stream()]
+        except FailedPrecondition:
+            if not order_by:
+                raise
+            logger.warning(
+                "Firestore index missing for collection=%s order_by=%s; falling back to client-side sort.",
+                getattr(collection, "id", str(collection)),
+                order_by,
+            )
+            rows = [_doc_to_dict(doc) for doc in collection.stream()]
+            rows.sort(key=lambda x: x.get(order_by) or now_utc(), reverse=desc)
+            if limit is not None:
+                rows = rows[:limit]
+            return rows

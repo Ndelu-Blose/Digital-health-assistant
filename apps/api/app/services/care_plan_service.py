@@ -24,7 +24,8 @@ def calculate_care_plan_score(user_id: str) -> tuple[int, list[AdaptiveCard]]:
         e
         for e in events
         if e.get("event_type") == "symptom_checked"
-        and str((e.get("metadata") or {}).get("urgency_level", "")).upper() in {"EMERGENCY", "URGENT"}
+        and str((e.get("metadata") or {}).get("urgency_level", "")).lower()
+        in {"emergency", "same_day_clinic", "urgent"}
     ]
     if urgent_symptoms:
         score -= 30

@@ -18,6 +18,12 @@ class Settings(BaseSettings):
     firebase_service_account_path: str = ""
     reminders_scheduler_enabled: bool = True
     reminders_scheduler_interval_seconds: int = 60
+    # Transactional email (Resend). Leave key empty to fall back to console-only logging in dev.
+    resend_api_key: str = ""
+    email_from_address: str = "noreply@dha.local"
+    email_from_name: str = "Digital Health Assistant"
+    # Public base URL the API is reachable at, used to build clinic action links inside outgoing emails.
+    public_app_url: str = "http://localhost:8000"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
