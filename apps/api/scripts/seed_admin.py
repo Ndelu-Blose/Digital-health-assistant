@@ -1,36 +1,30 @@
 from uuid import uuid4
 
-from sqlalchemy import select
-
 from app.core.config import settings
 from app.core.security import get_password_hash
-from app.db.base import Base
-from app.db.session import SessionLocal, engine
-from app.models.user import User, UserRole
+from app.services.firestore_store import FirestoreStore, now_utc
 
 
 def run_seed() -> None:
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        existing = db.execute(
-            select(User).where(User.email == settings.seed_admin_email.lower().strip())
-        ).scalar_one_or_none()
-        if existing:
-            print("Admin already exists.")
-            return
-        admin = User(
-            id=str(uuid4()),
-            name=settings.seed_admin_name,
-            email=settings.seed_admin_email.lower().strip(),
-            password_hash=get_password_hash(settings.seed_admin_password),
-            role=UserRole.ADMIN,
-        )
-        db.add(admin)
-        db.commit()
-        print("Admin user seeded successfully.")
-    finally:
-        db.close()
+    store = FirestoreStore()
+    email = settings.seed_admin_email.lower().strip()
+    existing = store.query_eq(store.users, "email", email, limit=1)
+    if existing:
+        print("Admin already exists.")
+        return
+    store.add(
+        store.users,
+        {
+            "name": settings.seed_admin_name,
+            "email": email,
+            "password_hash": get_password_hash(settings.seed_admin_password),
+            "role": "admin",
+            "created_at": now_utc(),
+            "updated_at": now_utc(),
+        },
+        doc_id=str(uuid4()),
+    )
+    print("Admin user seeded successfully.")
 
 
 if __name__ == "__main__":

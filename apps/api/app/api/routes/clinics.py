@@ -1,12 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import or_, select
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, HTTPException, Query, status
 
-from app.db.session import get_db
-from app.models.clinic import Clinic
-from app.schemas.clinics import ClinicResponse
+from app.schemas.clinics import ClinicResponse, NearbyHealthcareResponse
+from app.services.firestore_repositories import (
+    get_clinic,
+    list_clinics as list_clinics_repo,
+    list_healthcare_nearby,
+)
 
 router = APIRouter(prefix="/clinics", tags=["clinics"])
+healthcare_router = APIRouter(prefix="/healthcare", tags=["healthcare"])
 
 
 @router.get("", response_model=list[ClinicResponse])
@@ -14,31 +16,33 @@ def list_clinics(
     search: str | None = Query(default=None),
     city: str | None = Query(default=None),
     type: str | None = Query(default=None),
-    db: Session = Depends(get_db),
 ):
-    stmt = select(Clinic)
-    if search:
-        term = f"%{search.strip()}%"
-        stmt = stmt.where(
-            or_(
-                Clinic.name.ilike(term),
-                Clinic.city.ilike(term),
-                Clinic.address.ilike(term),
-                Clinic.services.ilike(term),
-            )
-        )
-    if city:
-        stmt = stmt.where(Clinic.city.ilike(city.strip()))
-    if type:
-        stmt = stmt.where(Clinic.type.ilike(type.strip()))
-    stmt = stmt.order_by(Clinic.name.asc())
-    rows = db.execute(stmt).scalars().all()
-    return [ClinicResponse.model_validate(row, from_attributes=True) for row in rows]
+    rows = list_clinics_repo(search=search, city=city, clinic_type=type)
+    return [ClinicResponse(**row) for row in rows]
 
 
 @router.get("/{clinic_id}", response_model=ClinicResponse)
-def get_clinic(clinic_id: str, db: Session = Depends(get_db)):
-    clinic = db.execute(select(Clinic).where(Clinic.id == clinic_id)).scalar_one_or_none()
+def clinic_details(clinic_id: str):
+    clinic = get_clinic(clinic_id)
     if not clinic:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Clinic not found")
-    return ClinicResponse.model_validate(clinic, from_attributes=True)
+    return ClinicResponse(**clinic)
+
+
+@healthcare_router.get("/nearby", response_model=NearbyHealthcareResponse)
+def healthcare_nearby(
+    lat: float = Query(...),
+    lng: float = Query(...),
+    radius_km: float = Query(default=15.0, ge=0.5, le=100.0),
+    category: str = Query(default="all"),
+    urgency: str = Query(default="normal"),
+    open_now: bool = Query(default=False),
+):
+    return list_healthcare_nearby(
+        lat=lat,
+        lng=lng,
+        radius_km=radius_km,
+        category=category,
+        urgency=urgency,
+        open_now=open_now,
+    )

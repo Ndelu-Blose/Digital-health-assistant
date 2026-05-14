@@ -1,8 +1,4 @@
-from uuid import uuid4
-
-from app.db.session import SessionLocal
-from app.models.clinic import Clinic
-from app.models.user import User, UserRole
+from app.services.firestore_store import FirestoreStore, now_utc
 
 
 def register_and_login(client, email: str):
@@ -13,14 +9,10 @@ def register_and_login(client, email: str):
 
 
 def make_admin(email: str):
-    db = SessionLocal()
-    try:
-        user = db.query(User).filter(User.email == email).first()
-        user.role = UserRole.ADMIN
-        db.add(user)
-        db.commit()
-    finally:
-        db.close()
+    store = FirestoreStore()
+    user = store.query_eq(store.users, "email", email, limit=1)[0]
+    user["role"] = "admin"
+    store.set(store.users, user["id"], user)
 
 
 def test_admin_can_access_dashboard(client):
@@ -43,28 +35,26 @@ def test_admin_can_update_appointment_status(client):
     admin_headers = register_and_login(client, admin_email)
     make_admin(admin_email)
     user_headers = register_and_login(client, "user-appt@example.com")
-    clinic_id = str(uuid4())
-    db = SessionLocal()
-    try:
-        db.add(
-            Clinic(
-                id=clinic_id,
-                name="Status Clinic",
-                type="Clinic",
-                province="Gauteng",
-                city="Johannesburg",
-                address="1 Main St",
-                phone=None,
-                email="status@clinic.test",
-                latitude=None,
-                longitude=None,
-                services="Primary care",
-                opening_hours="Mon-Fri",
-            )
-        )
-        db.commit()
-    finally:
-        db.close()
+    store = FirestoreStore()
+    clinic = store.add(
+        store.clinics,
+        {
+            "name": "Status Clinic",
+            "type": "Clinic",
+            "province": "Gauteng",
+            "city": "Johannesburg",
+            "address": "1 Main St",
+            "phone": None,
+            "email": "status@clinic.test",
+            "latitude": None,
+            "longitude": None,
+            "services": "Primary care",
+            "opening_hours": "Mon-Fri",
+            "created_at": now_utc(),
+            "updated_at": now_utc(),
+        },
+    )
+    clinic_id = clinic["id"]
     created = client.post(
         "/appointments",
         headers=user_headers,

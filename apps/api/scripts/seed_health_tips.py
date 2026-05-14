@@ -1,10 +1,6 @@
 from uuid import uuid4
 
-from sqlalchemy import select
-
-from app.db.base import Base
-from app.db.session import SessionLocal, engine
-from app.models.health_tip import HealthTip
+from app.services.firestore_store import FirestoreStore, now_utc
 
 SEED_TIPS = [
     {
@@ -53,19 +49,13 @@ SEED_TIPS = [
 
 
 def run_seed() -> None:
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        existing_count = len(db.execute(select(HealthTip)).scalars().all())
-        if existing_count > 0:
-            print("Health tips already seeded.")
-            return
-        for tip in SEED_TIPS:
-            db.add(HealthTip(id=str(uuid4()), **tip))
-        db.commit()
-        print(f"Seeded {len(SEED_TIPS)} health tips.")
-    finally:
-        db.close()
+    store = FirestoreStore()
+    if store.query_all(store.tips, limit=1):
+        print("Health tips already seeded.")
+        return
+    for tip in SEED_TIPS:
+        store.add(store.tips, {"created_at": now_utc(), **tip}, doc_id=str(uuid4()))
+    print(f"Seeded {len(SEED_TIPS)} health tips.")
 
 
 if __name__ == "__main__":

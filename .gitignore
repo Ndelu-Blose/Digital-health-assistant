@@ -16,7 +16,17 @@ node_modules/
 dist/
 apps/mobile/google-services.json
 *-firebase-adminsdk*.json
+*firebase-adminsdk*.json
+*service-account*.json
+apps/mobile/firebase-adminsdk.json
+apps/api/firebase-adminsdk.json
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Editor / local agent scratch
+.cursor/
+
+# Local API scratch helpers (kept out of version control intentionally)
+apps/api/list_firestore.py

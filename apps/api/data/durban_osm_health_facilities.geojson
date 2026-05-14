@@ -1,0 +1,1603 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-05-12T14:12:45Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/15060330",
+        "addr:city": "Westcliff, Chatsworth",
+        "addr:housenumber": "336",
+        "addr:postcode": "4092",
+        "addr:street": "R K Khan Circle",
+        "amenity": "hospital",
+        "contact:phone": "+27 31 459 6000",
+        "email": "mbali.mthalane@kznhealth.gov.za",
+        "emergency": "yes",
+        "fax": "+27 31 401 1247",
+        "healthcare": "hospital",
+        "healthcare:speciality": "c.a.t._scanner;casualty_dept/trauma;dental_facilities;general_medical;general_surgery;high_care;intensive_care;maternity;medical_laboratory_services;theatres;occupational_therapy;orthopaedics;physiotherapy_services;internal_medicine;paediatrics;obstetrics",
+        "name": "R.K Khan Hospital",
+        "operator": "KZN Department Of Health",
+        "operator:type": "government",
+        "type": "multipolygon",
+        "website": "www.kznhealth.gov.za/rkkhanhospital.htm",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.8874494,
+          -29.9151679
+        ]
+      },
+      "id": "relation/15060330"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/15270501",
+        "amenity": "hospital",
+        "type": "multipolygon",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.924954,
+          -29.9264953
+        ]
+      },
+      "id": "relation/15270501"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/70534422",
+        "addr:city": "South Beach, Durban, Kwazulu-Natal",
+        "addr:housenumber": "16",
+        "addr:street": "Erskine Road",
+        "amenity": "hospital",
+        "beds": "471",
+        "contact:phone": "+27 31 327 2000",
+        "contact:website": "http://www.kznhealth.gov.za/addingtonhospital.htm",
+        "email": "Zimhlophe.jali@kznhealth.gov.za",
+        "emergency": "yes",
+        "fax": "+27 31 368 3300",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;maternity;chronic",
+        "landuse": "healthcare",
+        "name": "Addington Hospital",
+        "opening_hours": "24/7",
+        "phone": "+27 31 327 2002",
+        "website": "http://www.kznhealth.gov.za/addingtonhospital.htm",
+        "wheelchair": "yes",
+        "wikidata": "Q30254227",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0411465,
+          -29.8619851
+        ]
+      },
+      "id": "way/70534422"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/275113728",
+        "addr:city": "Newlands West, Kwazulu Natal",
+        "addr:housenumber": "60",
+        "addr:postcode": "4037",
+        "addr:street": "Fosa Road",
+        "amenity": "hospital",
+        "barrier": "fence",
+        "contact:fax": "+27 31 577 1265",
+        "contact:phone": "+27 31 577 1215",
+        "contact:website": "http://www.kznhealth.gov.za/fosahospital.htm",
+        "healthcare": "hospital",
+        "healthcare:speciality": "tb_treatment",
+        "name": "FOSA TB Hospital",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "service_times": "24/7",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9690807,
+          -29.7863159
+        ]
+      },
+      "id": "way/275113728"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/275962855",
+        "addr:city": "Durban",
+        "addr:housenumber": "10",
+        "addr:postcode": "4001",
+        "addr:street": "Prince Street",
+        "alt_name": "KZN Children's Hospital",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "paediatrics",
+        "landuse": "healthcare",
+        "name": "KwaZulu-Natal Children’s Hospital",
+        "phone": "+27 31 812 1400",
+        "website": "https://kznchildrenshospital.org/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0424225,
+          -29.8643939
+        ]
+      },
+      "id": "way/275962855"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/314105305",
+        "addr:city": "Umhlanga Ridge, Durban",
+        "addr:postcode": "4321",
+        "addr:street": "Medigate Road",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "healthcare:speciality": "diabetic_centre;cancer_centre;cardiology;dermatology;psychiatry;pathology",
+        "name": "Medigate Medical Centre 2",
+        "opening_hours": "Mo-Fr 08:00-17:00; Sa 08:00-13:00; Su closed",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0690768,
+          -29.7269838
+        ]
+      },
+      "id": "way/314105305"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/369820015",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0198648,
+          -29.9089587
+        ]
+      },
+      "id": "node/369820015"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/390520071",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general_surgeons;ent;nephrologist;neurologist;obstetrics_&_gynaecology;oncologist;ophthalmologist;orthopaedic_surgeons;paedriticians;physicians;plastic_surgeons;psychiatrist;pulmonologist;radiologists;rheumatologist;urologist",
+        "name": "Ahmed Al-Kadi Private Hospital",
+        "operator": "Islamic Medical Association of South Africa",
+        "operator:type": "private",
+        "phone": "+27 31 4923416",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9783926,
+          -29.8442848
+        ]
+      },
+      "id": "way/390520071"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/392477936",
+        "addr:city": "KwaMashu, Durban",
+        "addr:housenumber": "310",
+        "addr:postcode": "4360",
+        "addr:street": "Bhejane Street",
+        "amenity": "hospital",
+        "beds": "500",
+        "healthcare": "hospital",
+        "healthcare:speciality": "ophthalmology;ear;nose_and_throat_(ent);dentistry;dermatology;urology;physiotherapy;dietetics;occupational_therapy;speech_therapy;audiology;clinical_psychology;social_work_services;pharmacy",
+        "name": "Dr Pixley Ka Isaka Seme Memorial Hospital",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9902617,
+          -29.7282105
+        ]
+      },
+      "id": "way/392477936"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/404385518",
+        "addr:city": "Phoenix, Kwazulu Natal",
+        "addr:housenumber": "100",
+        "addr:street": "Phoenix Highway",
+        "amenity": "hospital",
+        "beds": "350",
+        "healthcare": "hospital",
+        "healthcare:speciality": "obstetrics_and_gynaecology;family_planning_clinic;dietetics_department;neo_–_natal_high_care;physiotherapy;x_ray_service_–_telemedicine_linked_to_ultra_sound;hiv/aids_counselling;operating_theatre;social_work_dept.;pharmacy;inpatients_wards;outpatients_de",
+        "name": "Mahatma Gandhi Memorial Hospital",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "phone": "+27 31 502 1719",
+        "website": "https://www.kznhealth.gov.za/mahatmagandhihospital.htm",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0289721,
+          -29.7177663
+        ]
+      },
+      "id": "way/404385518"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/436673436",
+        "addr:city": "Sydenham Durban",
+        "addr:street": "Corner of Dr R D Naidoo drive and Viola Road",
+        "alt_name": "King George V hospital",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "multi_drug_resistant_(mdr)_and_complicated_tb;orthopaedic_spinal_surgery;psychiatric;family_planning_(sterilization)",
+        "name": "King Dinuzulu Hospital",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "phone": "+2731 242 6000",
+        "website": "https://www.kznhealth.gov.za/kingdinuzuluhospital.htm",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9884465,
+          -29.8215186
+        ]
+      },
+      "id": "way/436673436"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/441288793",
+        "addr:city": "Umlazi",
+        "addr:street": "Mshiyeni Road",
+        "amenity": "hospital",
+        "beds": "1075",
+        "email": "maxwell.mbanjwa@kznhealth.gov.za",
+        "emergency": "yes",
+        "fax": "+27 31 907 3334",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general_medical;general_surgical;heliport/helipad;high_care;infectious_cases;intensive_care;maternity;medical_laboratory_services;neo-natal_intensive_care;obstetric_and_gynaecological_services",
+        "name": "Prince Mshiyeni Memorial Hospital",
+        "phone": "+27 31 907 8111",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9349091,
+          -29.9545719
+        ]
+      },
+      "id": "way/441288793"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/544843334",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.000161,
+          -29.8361615
+        ]
+      },
+      "id": "way/544843334"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/544849289",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9971974,
+          -29.8381947
+        ]
+      },
+      "id": "way/544849289"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/565747206",
+        "addr:city": "Westville",
+        "addr:housenumber": "7",
+        "addr:postcode": "3630",
+        "addr:street": "Spine Road",
+        "amenity": "hospital",
+        "check_date": "2024-08-25",
+        "contact:phone": "+27 31 251 6911",
+        "fax": "+27 31 265 0952",
+        "healthcare": "hospital",
+        "healthcare:speciality": "bone_densitometry;cardiac_rehabilitation;cardiology;cardiothoracic_surgery;dentistry;dermatology;endoscopic;ent_surgery;ophthalmology;paedetrics;pathology;oncology;psychiatry;pulmonology;urology;neurology;neonatalogy;gynaecology;obstetrics;rheumalogy",
+        "name": "Life Westville Hospital",
+        "operator": "Life Health Care",
+        "operator:type": "public",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9328998,
+          -29.8515581
+        ]
+      },
+      "id": "way/565747206"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/678991495",
+        "addr:city": "Sydenham, Berea",
+        "addr:housenumber": "482",
+        "addr:postcode": "4091",
+        "addr:street": "Randles Road",
+        "amenity": "hospital",
+        "beds": "133",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Lenmed Shifa Private Hospital",
+        "operator": "Lenmed",
+        "operator:type": "private",
+        "phone": "+27 87 087 0641",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9850274,
+          -29.8309231
+        ]
+      },
+      "id": "way/678991495"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/688392327",
+        "addr:city": "Durban",
+        "addr:housenumber": "11",
+        "addr:street": "Riverhorse Road",
+        "amenity": "hospital",
+        "beds": "373",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;surgery;psychiatry;cardiology;emergency;internal;paediatric_cardiac_surgery;cardiac_catheterisation_labs;stroke_centre_of_excellence",
+        "name": "Lenmed Ethekwini Hospital & Heart Centre",
+        "operator": "Lenmed",
+        "operator:type": "private",
+        "operator:wikidata": "Q116712300",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9956237,
+          -29.7779182
+        ]
+      },
+      "id": "way/688392327"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/691885059",
+        "addr:city": "Durban",
+        "addr:housenumber": "33",
+        "addr:street": "Centenary Road",
+        "amenity": "hospital",
+        "contact:phone": "+27 31 314 2200",
+        "email": "Hlengiwe.Mncwabe@kznhealth.gov.za",
+        "fax": "+27 31 309 3222",
+        "healthcare": "hospital",
+        "healthcare:speciality": "urology;plastic_surgery;haemodialysis;peritoneal_dialyses;and_mmc",
+        "name": "St Aiden's Hospital",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0107132,
+          -29.8511333
+        ]
+      },
+      "id": "way/691885059"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/708281068",
+        "addr:city": "Durban",
+        "addr:housenumber": "52",
+        "addr:postcode": "4001",
+        "addr:street": "Ismail C Meer Street,",
+        "amenity": "hospital",
+        "contact:phone": "+27 31 314 3000",
+        "email": "shalan@jmh.co.za",
+        "emergency": "yes",
+        "fax": "+27 31 309 6322",
+        "healthcare": "hospital",
+        "healthcare:speciality": "clinic;maternity;nursing;trauma;healthcare;emergency_ambulance_service;casualty;dental;hospitals;medical;surgical;emergency",
+        "name": "City Hospital",
+        "website": "https://jmh.co.za/downloads/City-Hospital_A5_Flyer.pdf",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0149607,
+          -29.8516161
+        ]
+      },
+      "id": "way/708281068"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/712521483",
+        "addr:city": "Bulwer, Berea",
+        "addr:housenumber": "107",
+        "addr:postcode": "4001",
+        "addr:street": "J.B. Marks Road",
+        "amenity": "hospital",
+        "beds": "464",
+        "contact:website": "https://www.netcarehospitals.co.za/Hospital/Netcare-St-Augustines-Hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "bariatric;transplant;cardiac_unit;hyperbaric_oxygen_therapy;renal_dialysis_unit",
+        "name": "Netcare St. Augustine's Hospital",
+        "opening_hours": "24/7",
+        "operator": "Netcare",
+        "operator:type": "private",
+        "operator:wikidata": "Q6998801",
+        "operator:wikipedia": "en:Netcare",
+        "phone": "+27 31 268 5000",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9912719,
+          -29.8559675
+        ]
+      },
+      "id": "way/712521483"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/743150231",
+        "addr:city": "Cato Manor, Durban",
+        "addr:housenumber": "800",
+        "addr:postcode": "4058",
+        "addr:street": "Bellair Road",
+        "amenity": "hospital",
+        "beds": "846",
+        "check_date": "2025-10-12",
+        "contact:phone": "+27 31 240 1000",
+        "emergency": "yes",
+        "fax": "+27 31 240 1050",
+        "healthcare": "hospital",
+        "healthcare:speciality": "assisted_conception_unit;cardiothoracic_surgery;dietetics;eyecare;forensic_pathology;gastrointestinal;general_surgery;haematology;helistop;medical_physics;neurology;nuclear_medicine;obstetrics;oncology_&_radiotherapy;orthopaedic_surgery;paediatric_intensi",
+        "name": "Inkosi Albert Luthuli Central Hospital",
+        "operator": "Kwazulu Natal Department Of Health",
+        "operator:type": "public",
+        "website": "https://www.ialch.co.za/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9580028,
+          -29.8734212
+        ]
+      },
+      "id": "way/743150231"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/743150546",
+        "addr:city": "Umhlanga Ridge, Durban",
+        "addr:housenumber": "321",
+        "addr:street": "Umhlanga Rocks Drive",
+        "amenity": "hospital",
+        "contact:phone": "+27 31 582 5479",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "24_-hour_accident_&_emergency_department_cardiology;cardio-thoracic_surgery;dermatology;dentistry;eye_and_laser_institute;gastroenterology;general_surgery;gynaecology;intensive_care_unit;maternity;maxillo_facial_surgery;neurology;neuro_surgery;orthopaedic",
+        "name": "Netcare uMhlanga Hospital",
+        "operator": "Netcare",
+        "operator:type": "private",
+        "operator:wikidata": "Q6998801",
+        "operator:wikipedia": "en:Netcare",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0690173,
+          -29.728059
+        ]
+      },
+      "id": "way/743150546"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/766059318",
+        "amenity": "pharmacy",
+        "building": "yes",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9851282,
+          -29.8331668
+        ]
+      },
+      "id": "way/766059318"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/787019391",
+        "addr:city": "Berea, Durban",
+        "addr:housenumber": "48",
+        "addr:street": "Mazisi Kunene (South Ridge Road),",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "cardiology;cardiothoracic_surgery;ent_surgery;epilepsy_surgery;dermatology;gastroenterology;general_surgery;nephrology;neurosurgery;oncology;ophthalmology;orthopaedic_surgery;paediatrics;paediatric_nephrology;paediatric_neurology;pathology;plastic_and_rec",
+        "name": "Life Entabeni Hospital",
+        "operator": "Life Health Care",
+        "operator:type": "private",
+        "operator:wikidata": "Q6458636",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9867897,
+          -29.8546777
+        ]
+      },
+      "id": "way/787019391"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/788400162",
+        "addr:city": "Pinetown",
+        "addr:housenumber": "102",
+        "addr:postcode": "3610",
+        "addr:street": "Crompton Street",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "gynaecology;nephrology;obstetrics;ophthalmology;orthopaedics;paediatrics;pathology;psychiatry;pulmonology;radiology;urology;plastic_&_reconstructive_surgery",
+        "name:en": "Life The Crompton Hospital",
+        "operator": "Life Health Care",
+        "operator:type": "private",
+        "operator:wikidata": "Q6458636",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.8644807,
+          -29.811113
+        ]
+      },
+      "id": "way/788400162"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/790272713",
+        "addr:city": "Phoenix",
+        "addr:housenumber": "163 - 179",
+        "addr:postcode": "4068",
+        "addr:street": "Redberry Road",
+        "amenity": "hospital",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "cardiology;dermatology;endoscopic_surgery;ent_surgery;gastroenterology;general_practice;gynaecology;internal_medicine;laparoscopic_surgery;maxillofacial_&_oral_surgery;nephrology;neurology;obstetrics;ophthalmology;orthopaedic_surgery;paediatrics;pulmonolo",
+        "name": "Life Mount Edgecombe Hospital",
+        "operator": "Life Health Care",
+        "operator:type": "private",
+        "operator:wikidata": "Q6458636",
+        "phone": "+27 31 537 4000",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0362296,
+          -29.7154763
+        ]
+      },
+      "id": "way/790272713"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/791215335",
+        "addr:city": "Overport Durban",
+        "addr:postcode": "4001",
+        "addr:street": "Hopelands Road",
+        "amenity": "hospital",
+        "beds": "193",
+        "contact:fax": "+27 31 207 3368",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "diabetic_clinic;endocrinology;eye_clinic;gastroenterology;general_physicians;general_surgery;gynaecology;maxillo-facial_surgery;neonatalogy;oncology_including_paediatric_haemotology;paediatric_and_paediatric_surgery;pulmonology;radiology;urology",
+        "name": "Netcare Parklands Hospital",
+        "opening_hours": "24/7",
+        "operator": "Netcare",
+        "operator:type": "private",
+        "operator:wikidata": "Q6998801",
+        "phone": "+27 31 242 4000",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9988422,
+          -29.8339123
+        ]
+      },
+      "id": "way/791215335"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/791382917",
+        "addr:city": "New Germany, Pinetown",
+        "addr:housenumber": "2",
+        "addr:postcode": "3610",
+        "addr:street": "Meller Road",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "healthcare:speciality": "general;dentistry;travel_clinic;day_theatre;pathology;radiology;pharmacy",
+        "name": "Medicross Pinetown",
+        "opening_hours": "Mo-Fr 08:00-17:00, Sa 08:00-13:00",
+        "operator": "Netcare",
+        "operator:type": "private",
+        "phone": "+27 31 709 3070",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.8639984,
+          -29.8155637
+        ]
+      },
+      "id": "way/791382917"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/791438230",
+        "addr:city": "Berea,kzn",
+        "addr:housenumber": "5",
+        "addr:street": "Rick Turner Road",
+        "amenity": "hospital",
+        "building": "yes",
+        "email": "nontobeko.ndlela@kznhealth.gov.za",
+        "emergency": "yes",
+        "fax": "+27 31 206 1457",
+        "healthcare": "hospital",
+        "healthcare:speciality": "athritis_clinic;general;emergency;maternity;chronic",
+        "name": "King Edward VIII Hospital - Casualty",
+        "operator": "Kzn Department Of Health",
+        "operator:type": "government",
+        "phone": "+27 31 360 3111",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9915216,
+          -29.8807244
+        ]
+      },
+      "id": "way/791438230"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/791441600",
+        "addr:city": "Congella",
+        "addr:postcode": "4013",
+        "addr:street": "Cnr Sydney & Rick Turner Road",
+        "amenity": "hospital",
+        "beds": "852",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "King Edward VIII Hospital",
+        "operator": "government",
+        "operator:type": "public",
+        "phone": "+27 31 360 3111",
+        "wikidata": "Q30280419",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.989561,
+          -29.8814737
+        ]
+      },
+      "id": "way/791441600"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/792596400",
+        "amenity": "clinic",
+        "emergency": "no",
+        "healthcare": "clinic",
+        "name": "Stonebridge Clinic",
+        "source": "Site visit",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0182771,
+          -29.7237613
+        ]
+      },
+      "id": "way/792596400"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/841771112",
+        "amenity": "pharmacy",
+        "brand": "Alpha Pharm",
+        "brand:wikidata": "Q116487265",
+        "healthcare": "pharmacy",
+        "name": "Alpha Pharm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.038287,
+          -29.8585985
+        ]
+      },
+      "id": "node/841771112"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/843735574",
+        "amenity": "pharmacy",
+        "brand": "Alpha Pharm",
+        "brand:wikidata": "Q116487265",
+        "healthcare": "pharmacy",
+        "name": "Alpha Pharm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0451133,
+          -29.869078
+        ]
+      },
+      "id": "node/843735574"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/851160783",
+        "amenity": "pharmacy",
+        "brand": "Alpha Pharm",
+        "brand:wikidata": "Q116487265",
+        "healthcare": "pharmacy",
+        "name": "Alpha Pharm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0671831,
+          -29.7277868
+        ]
+      },
+      "id": "node/851160783"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/851161076",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "healthcare": "pharmacy",
+        "name": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0669564,
+          -29.7276259
+        ]
+      },
+      "id": "node/851161076"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/914727135",
+        "addr:city": "Durban,Kzn",
+        "addr:housenumber": "1302",
+        "addr:postcode": "4052",
+        "addr:street": "Bluff Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;maternity;chroic",
+        "name": "Bluff Clinic",
+        "phone": "+27 31 466 1970",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0260595,
+          -29.9003872
+        ]
+      },
+      "id": "way/914727135"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/949874978",
+        "addr:city": "Durban",
+        "addr:housenumber": "909-913",
+        "addr:postcode": "4037",
+        "addr:street": "Inanda Road",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "healthcare:speciality": "pharmarcy;dentistry;x-ray",
+        "name": "Newkwa Medical Centre",
+        "phone": "+27 31 577 2765",
+        "website": "http://newkwa.co.za/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9682881,
+          -29.7814978
+        ]
+      },
+      "id": "way/949874978"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/984061549",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0182911,
+          -29.7237791
+        ]
+      },
+      "id": "way/984061549"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1025623949",
+        "addr:city": "Red Hill, Durban",
+        "addr:housenumber": "162",
+        "addr:postcode": "4051",
+        "addr:street": "Firwood Road",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "layer": "1",
+        "name": "Redhill Clinic",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0199473,
+          -29.7779193
+        ]
+      },
+      "id": "way/1025623949"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1065736915",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Medwell SA",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9259365,
+          -29.8804264
+        ]
+      },
+      "id": "way/1065736915"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1104366081",
+        "addr:city": "Newlands East, Durban",
+        "addr:postcode": "4037",
+        "addr:street": "John Dory Drive",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9791991,
+          -29.7802502
+        ]
+      },
+      "id": "way/1104366081"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1110930397",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Glenmarks Hospital",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9898252,
+          -29.8551658
+        ]
+      },
+      "id": "way/1110930397"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1118673428",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.8499484,
+          -29.9595804
+        ]
+      },
+      "id": "way/1118673428"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1201807541",
+        "addr:city": "Mobeni",
+        "addr:housenumber": "1",
+        "addr:street": "1 Higginson Highway",
+        "amenity": "hospital",
+        "barrier": "fence",
+        "email": "mbuso.khuboni@kznhealth.gov.za",
+        "emergency": "yes",
+        "fax": "+27 31 462 1993",
+        "healthcare": "hospital",
+        "name": "Clairwood Hospital",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "phone": "+27 31 451 5000",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9547161,
+          -29.9374023
+        ]
+      },
+      "id": "way/1201807541"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1411955680",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "name": "YWP Pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.941182,
+          -29.9191503
+        ]
+      },
+      "id": "node/1411955680"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1424958471",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "electricity": "grid",
+        "emergency": "no",
+        "healthcare": "pharmacy",
+        "healthcare:speciality": "general;pharmacology",
+        "insurance:health": "unknown",
+        "name": "Ambler McDonald Pharmacy",
+        "operational_status": "unknown",
+        "operator:type": "private"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9690541,
+          -29.9238647
+        ]
+      },
+      "id": "node/1424958471"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1862787223",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "healthcare": "pharmacy",
+        "name": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0645063,
+          -29.7540393
+        ]
+      },
+      "id": "node/1862787223"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1862787429",
+        "amenity": "pharmacy",
+        "brand": "Dis-Chem",
+        "brand:wikidata": "Q97274558",
+        "healthcare": "pharmacy",
+        "name": "Dis-Chem"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0648335,
+          -29.754023
+        ]
+      },
+      "id": "node/1862787429"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1863000951",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Dis-Chem"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.961164,
+          -29.828735
+        ]
+      },
+      "id": "node/1863000951"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1869036651",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "name": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0014974,
+          -29.9297689
+        ]
+      },
+      "id": "node/1869036651"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1871785198",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "healthcare": "pharmacy",
+        "name": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9183693,
+          -29.8359617
+        ]
+      },
+      "id": "node/1871785198"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1872510726",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "healthcare": "pharmacy",
+        "name": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9186256,
+          -29.8805562
+        ]
+      },
+      "id": "node/1872510726"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1873966443",
+        "addr:street": "Montclair Road",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "dispensing": "yes",
+        "electricity": "grid",
+        "emergency": "no",
+        "healthcare": "clinic;pharmacy",
+        "healthcare:speciality": "general",
+        "insurance:health": "unknown",
+        "name": "Clicks",
+        "operational_status": "unknown",
+        "operator:type": "private"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9686573,
+          -29.9237438
+        ]
+      },
+      "id": "node/1873966443"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1909586249",
+        "amenity": "pharmacy",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "healthcare": "pharmacy",
+        "name": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0229852,
+          -29.8589477
+        ]
+      },
+      "id": "node/1909586249"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1932254352",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Sparspot Pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0222202,
+          -29.8584174
+        ]
+      },
+      "id": "node/1932254352"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2567112844",
+        "addr:city": "Durban",
+        "addr:housenumber": "166A",
+        "addr:postcode": "4001",
+        "addr:street": "Margaret Mncadi Avenue",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Myeza Traditional Chemist",
+        "phone": "+27 68 120 1938"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0183807,
+          -29.8633496
+        ]
+      },
+      "id": "node/2567112844"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2579511230",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Broadway Pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0389767,
+          -29.7845825
+        ]
+      },
+      "id": "node/2579511230"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2600249281",
+        "addr:city": "Durban",
+        "addr:postcode": "4057",
+        "addr:street": "Doctor Pixley Kaseme Street",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "electricity": "grid",
+        "emergency": "no",
+        "healthcare": "pharmacy",
+        "healthcare:speciality": "general",
+        "insurance:health": "private;public",
+        "name": "Info-Med",
+        "operator:type": "private"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0198112,
+          -29.8588395
+        ]
+      },
+      "id": "node/2600249281"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4638827987",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Hillary Pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9333151,
+          -29.8891683
+        ]
+      },
+      "id": "node/4638827987"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5265654403",
+        "addr:city": "Red Hill, Durban",
+        "addr:housenumber": "162",
+        "addr:postcode": "4051",
+        "addr:street": "Firwood Road",
+        "amenity": "clinic",
+        "contact:phone": "+27 31 564 1211;+27 31 564 5384;+27 31 322 9786",
+        "healthcare": "clinic",
+        "healthcare:speciality": "maternity;general",
+        "name": "Red Hill Clinic",
+        "operator": "Ethekwini Municipality",
+        "operator:type": "public"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0201113,
+          -29.7780055
+        ]
+      },
+      "id": "node/5265654403"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5451542673",
+        "amenity": "pharmacy",
+        "branch": "West Street",
+        "brand": "Clicks",
+        "brand:website": "https://clicks.co.za/",
+        "brand:wikidata": "Q62563622",
+        "healthcare": "pharmacy",
+        "name": "Clicks",
+        "operator": "Clicks"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0209995,
+          -29.8586825
+        ]
+      },
+      "id": "node/5451542673"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5451603112",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Kensington Pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0388678,
+          -29.7849677
+        ]
+      },
+      "id": "node/5451603112"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6657000202",
+        "addr:city": "Overport",
+        "addr:housenumber": "28",
+        "addr:postcode": "4092",
+        "addr:street": "Mccord Road",
+        "amenity": "hospital",
+        "contact:phone": "+27 31 268 5700",
+        "email": "rosemary.mbatha@kznhealth.gov.za",
+        "emergency": "yes",
+        "fax": "+27 31 268 5705",
+        "healthcare": "hospital",
+        "healthcare:speciality": "casualties;maternity;emergencies;eye_hospital;mortuary;eye_clinic",
+        "name": "McCord Hospital",
+        "operator": "KZN Department Of Health",
+        "operator:type": "government"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9971535,
+          -29.838194
+        ]
+      },
+      "id": "node/6657000202"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7417427675",
+        "addr:city": "Newlands East, Durban",
+        "addr:housenumber": "260",
+        "addr:postcode": "4037",
+        "addr:street": "John Dory Drive",
+        "amenity": "hospital",
+        "email": "rosemarey.vanheerdan@durban.gov.za",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "healthcare:speciality": "community",
+        "name": "Glen Earle Clinic",
+        "operator": "KwaZulu-Natal Department of Health",
+        "operator:type": "government",
+        "operator:wikidata": "Q116647976",
+        "phone": "+27 31 577 7503",
+        "website": "www.kznhealth.gov.za/ethekwini.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9791672,
+          -29.7802313
+        ]
+      },
+      "id": "node/7417427675"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/7952877947",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "drive_through": "no",
+        "healthcare": "pharmacy",
+        "name": "Sparksport Pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9995658,
+          -29.8505594
+        ]
+      },
+      "id": "node/7952877947"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9758783923",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "R. K. Khan Hospital",
+        "operator": "RK KHAN",
+        "wikidata": "Q30280568"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.8868691,
+          -29.9140742
+        ]
+      },
+      "id": "node/9758783923"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10019433681",
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.963419,
+          -29.9243664
+        ]
+      },
+      "id": "node/10019433681"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10937074045",
+        "amenity": "clinic",
+        "name": "Durban Eye & Laser Clinic"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.9979912,
+          -29.8358917
+        ]
+      },
+      "id": "node/10937074045"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12120535501",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "Usizo Lwethu Afrisun Clinic"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.0160535,
+          -29.8572213
+        ]
+      },
+      "id": "node/12120535501"
+    }
+  ]
+}
